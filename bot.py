@@ -76,7 +76,7 @@ class Bot:
                     continue
                 try:
                     await handler.handle(message, self)
-                    command_stats[command_name] = command_stats.get(command_name, 0) + 1
+                    self.stats[command_name] = self.stats.get(command_name, 0) + 1
                 except Exception:
                     log.exception("error in /%s", command_name)
 
