@@ -1,4 +1,4 @@
-DESCRIPTION = "Show command usage stats"
+DESCRIPTION = "Show how many times each command has been used"
 
 
 async def handle(message: dict, bot) -> None:
