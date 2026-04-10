@@ -1,7 +1,7 @@
 # example-bot
 
 A Telegram bot built for a Git workshop. Each slash command lives in its
-own file — add yours by opening a PR!
+own file - add yours by opening a PR!
 
 ## Setup
 
