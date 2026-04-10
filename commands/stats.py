@@ -8,4 +8,5 @@ async def handle(message: dict, bot) -> None:
         lines.append(f"  /{cmd} — {count}")
     if len(lines) == 1:
         await bot.reply(message, "No commands have been used yet.")
+        return
     await bot.reply(message, "\n".join(lines))
