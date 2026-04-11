@@ -22,6 +22,7 @@ class Bot:
             base_url=f"https://api.telegram.org/bot{token}",
         )
         self.commands: dict[str, ModuleType] = {}
+        self.usage: dict[str, int] = {}
 
     async def reply(self, message: dict, text: str) -> None:
         response = await self.client.post(
@@ -73,6 +74,7 @@ class Bot:
                 handler = self.commands.get(command_name)
                 if handler is None:
                     continue
+                self.usage[command_name] = self.usage.get(command_name, 0) + 1
                 try:
                     await handler.handle(message, self)
                 except Exception:
