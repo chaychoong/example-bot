@@ -37,6 +37,27 @@ class Bot:
         )
         response.raise_for_status()
 
+    async def handle_whoami(self, message: dict) -> None:
+        user = message.get("from", {})
+        user_id = user.get("id", "unknown")
+        first_name = user.get("first_name", "")
+        last_name = user.get("last_name", "")
+        username = user.get("username")
+
+        full_name = " ".join(part for part in [first_name, last_name] if part).strip()
+        if not full_name:
+            full_name = "Unknown"
+
+        username_line = f"@{username}" if username else "No username set"
+
+        await self.reply(
+            message,
+            f"My Telegram info:\n"
+            f"Name: {full_name}\n"
+            f"Username: {username_line}\n"
+            f"User ID: {user_id}",
+        )
+
     def discover_commands(self) -> None:
         for _finder, name, _ispkg in pkgutil.iter_modules(commands.__path__):
             module = importlib.import_module(f"commands.{name}")
@@ -70,6 +91,12 @@ class Bot:
                 if not text.startswith("/"):
                     continue
                 command_name = text.split()[0].lstrip("/").split("@")[0]
+                if command_name == "whoami":
+                    try:
+                        await self.handle_whoami(message)
+                    except Exception:
+                        log.exception("error in /whoami")
+                    continue
                 handler = self.commands.get(command_name)
                 if handler is None:
                     continue
