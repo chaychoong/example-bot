@@ -48,3 +48,6 @@ That's it. The bot discovers it automatically at startup.
 | `/start` | Show available commands |
 | `/ping` | Check if the bot is alive |
 | `/about` | Learn about this bot |
+
+
+This is going to be my second commit 
